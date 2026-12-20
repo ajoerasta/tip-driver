@@ -39,7 +39,6 @@
     gap: clamp(6px, 1.2dvh, 12px);
   }
 
-  /* MASKOT fluid: nyesuain tinggi layar */
   .hero {
     width: clamp(95px, 15dvh, 150px);
     margin: 0 auto;
@@ -77,18 +76,35 @@
     border-radius: 999px;
     margin: 0 auto;
   }
+
   .title {
     font-size: clamp(1.05rem, 2.1dvh, 1.35rem);
     font-weight: 800;
     color: #0d2818;
     margin-bottom: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: wrap;
   }
-  .title span {
+  .title .grad {
     background: linear-gradient(90deg, #00aa13, #118eea);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
+  .emoji {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    -webkit-text-fill-color: initial;
+    color: initial;
+    display: inline-block;
+    line-height: 1;
+    font-size: .95em;
+  }
+
   .subtitle {
     font-size: clamp(.72rem, 1.3dvh, .85rem);
     font-weight: 600;
@@ -105,7 +121,6 @@
     margin-bottom: 4px;
   }
 
-  /* QR fluid: membesar ngikutin layar */
   .qr-wrapper {
     background: linear-gradient(135deg, #00aa13, #118eea);
     padding: 2px;
@@ -193,7 +208,13 @@
     </div>
 
     <div class="badge">⚡ Traktir Driver Gojek</div>
-    <div class="title">Terima Kasih, <span>Udah Order 🙏🙏</span></div>
+
+    <!-- Judul udah diperbaiki, emoji gak ikut gradient/miring -->
+    <div class="title">
+      Terima Kasih, <span class="grad">Udah Order</span>
+      <span class="emoji">🙏🙏</span>
+    </div>
+
     <div class="subtitle">Traktir Driver</div>
     <div class="merchant">QB PAYMENT</div>
 
