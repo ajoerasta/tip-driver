@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traktir Driver Gojek</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',system-ui,-apple-system,sans-serif; }
+
+  body {
+    background: #f2f7f4;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(0, 170, 19, 0.12), transparent 45%),
+      radial-gradient(circle at 85% 85%, rgba(17, 142, 234, 0.10), transparent 45%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    color: #1a2b22;
+    overflow-x: hidden;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(0, 170, 19, 0.14);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 28px;
+    padding: 22px 20px 20px;
+    box-shadow:
+      0 20px 50px rgba(0, 80, 40, 0.10),
+      inset 0 1px 0 rgba(255,255,255,0.8);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero {
+    width: 100%;
+    max-width: 190px;
+    margin: 0 auto 8px;
+    position: relative;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 8%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,170,19,.25), transparent 70%);
+    filter: blur(18px);
+    z-index: 0;
+  }
+  .hero img {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 1;
+    border-radius: 18px;
+    filter: drop-shadow(0 6px 14px rgba(0,120,40,.15));
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #047857;
+    background: rgba(0, 170, 19, 0.10);
+    border: 1px solid rgba(0, 170, 19, 0.25);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #0d2818;
+    margin-bottom: 3px;
+  }
+  .title span {
+    background: linear-gradient(90deg, #00aa13, #118eea);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .subtitle {
+    font-size: .8rem;
+    color: #5b7065;
+    margin-bottom: 16px;
+  }
+
+  .qr-wrapper {
+    background: linear-gradient(135deg, #00aa13, #118eea);
+    padding: 2.5px;
+    border-radius: 22px;
+    box-shadow: 0 8px 24px rgba(0, 150, 60, 0.18);
+    max-width: 235px;
+    margin: 0 auto 12px;
+  }
+  .qr-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 10px;
+  }
+  .qr-box img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+  }
+
+  .nm {
+    font-size: .7rem;
+    color: #4b6358;
+    background: #f0f7f3;
+    border: 1px solid #dcebe2;
+    padding: 5px 14px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 15px;
+    word-break: break-all;
+    letter-spacing: .03em;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #8aa196;
+    font-size: .7rem;
+    margin: 4px 0 12px;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d5e4dc, transparent);
+  }
+
+  .apps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .app-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 8px;
+    border-radius: 14px;
+    font-size: .8rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+    transition: all .2s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+  }
+  .app-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+  .app-btn:active { transform: scale(.96); }
+
+  .dana      { background: #118EEA; }
+  .gopay     { background: #00AA13; }
+  .ovo       { background: #4C3494; }
+  .shopeepay { background: #EE4D2D; }
+
+  .note {
+    font-size: .7rem;
+    color: #6b8377;
+    margin-top: 14px;
+    line-height: 1.6;
+  }
+  .note b { color: #047857; }
+</style>
+</head>
+<body>
+  <div class="card">
+
+    <div class="hero">
+      <img src="logo.jpg" alt="Maskot Driver Gojek">
+    </div>
+
+    <div class="badge">⚡ Traktir Driver Gojek</div>
+    <div class="title">Terima Kasih, <span>Bang!</span></div>
+    <div class="subtitle">Scan QRIS di bawah buat kirim tip</div>
+
+    <div class="qr-wrapper">
+      <div class="qr-box">
+        <img src="qris.jpg" alt="QRIS">
+      </div>
+    </div>
+
+    <div class="nm">NMID: ID1026553302302</div>
+
+    <div class="divider">atau buka aplikasi</div>
+
+    <div class="apps">
+      <a class="app-btn dana" href="dana://">DANA</a>
+      <a class="app-btn gopay" href="gojek://">GoPay</a>
+      <a class="app-btn ovo" href="ovo://">OVO</a>
+      <a class="app-btn shopeepay" href="shopee://">ShopeePay</a>
+    </div>
+
+    <div class="note">
+      Nominal bebas, sesuai keikhlasan 🙏<br>
+      Setelah buka aplikasi, pilih <b>Scan QRIS</b> lalu arahkan ke QR di atas.
+    </div>
+  </div>
+</body>
+</html>
