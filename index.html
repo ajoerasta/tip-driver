@@ -142,6 +142,27 @@
     border-radius: 12px;
   }
 
+  /* TOMBOL DOWNLOAD QR */
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 4px auto 0;
+    padding: 7px 18px;
+    border-radius: 999px;
+    font-size: clamp(.62rem, 1.1dvh, .72rem);
+    font-weight: 700;
+    text-decoration: none;
+    color: #047857;
+    background: rgba(0, 170, 19, 0.10);
+    border: 1px solid rgba(0, 170, 19, 0.3);
+    transition: .2s;
+    cursor: pointer;
+  }
+  .download-btn:hover { background: rgba(0, 170, 19, 0.18); }
+  .download-btn:active { transform: scale(.96); }
+
   .divider {
     display: flex;
     align-items: center;
@@ -209,7 +230,6 @@
 
     <div class="badge">⚡ Traktir Driver Gojek</div>
 
-    <!-- Judul udah diperbaiki, emoji gak ikut gradient/miring -->
     <div class="title">
       Terima Kasih, <span class="grad">Udah Order</span>
       <span class="emoji">🙏🙏</span>
@@ -223,6 +243,11 @@
         <img src="qris.jpg" alt="QRIS">
       </div>
     </div>
+
+    <!-- Tombol Download QR lengkap -->
+    <a class="download-btn" href="qris-lengkap.jpg" download="QRIS-QB-PAYMENT-Lengkap.jpg">
+      ⬇️ Download QR
+    </a>
 
     <div class="divider">Dapat digunakan di :</div>
 
@@ -239,7 +264,7 @@
 
     <div class="note">
       Nominal bebas, sesuai keikhlasan 🙏<br>
-      Scan QRIS pakai aplikasi bank atau e-wallet kesayangan lu.
+      Bisa scan langsung atau <b>Download QR</b> buat scan dari galeri.
     </div>
   </div>
 </body>
