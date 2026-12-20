@@ -197,10 +197,10 @@
     <div class="divider">atau buka aplikasi</div>
 
     <div class="apps">
-      <a class="app-btn dana" href="https://link.dana.id" onclick="bukaApp(event,'id.dana','https://link.dana.id')">DANA</a>
-      <a class="app-btn gopay" href="https://gojek.com" onclick="bukaApp(event,'com.gojek.app','https://gojek.com')">GoPay</a>
-      <a class="app-btn ovo" href="https://www.ovo.id" onclick="bukaApp(event,'id.co.ovo.apps','https://www.ovo.id')">OVO</a>
-      <a class="app-btn shopeepay" href="https://shopeepay.co.id" onclick="bukaApp(event,'com.shopee.id','https://shopeepay.co.id')">ShopeePay</a>
+      <a class="app-btn dana" href="dana://" target="_blank">DANA</a>
+      <a class="app-btn gopay" href="gojek://" target="_blank">GoPay</a>
+      <a class="app-btn ovo" href="ovo://" target="_blank">OVO</a>
+      <a class="app-btn shopeepay" href="shopee://" target="_blank">ShopeePay</a>
     </div>
 
     <div class="note">
@@ -208,25 +208,5 @@
       Setelah buka aplikasi, pilih <b>Scan QRIS</b> lalu arahkan ke QR di atas.
     </div>
   </div>
-
-<script>
-function bukaApp(e, pkg, fallbackUrl) {
-  e.preventDefault();
-  const isAndroid = /Android/i.test(navigator.userAgent);
-
-  if (isAndroid) {
-    // PRIORITAS 1: intent paksa buka package aplikasi
-    window.location.href = "intent://#Intent;package=" + pkg + ";end";
-
-    // PRIORITAS 2: fallback universal link setelah 1.5 detik kalau app gagal buka
-    setTimeout(() => {
-      window.location.href = fallbackUrl;
-    }, 1500);
-  } else {
-    // iOS / lainnya langsung universal link
-    window.location.href = fallbackUrl;
-  }
-}
-</script>
 </body>
 </html>
