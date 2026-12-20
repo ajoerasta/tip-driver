@@ -12,34 +12,40 @@
     background-image:
       radial-gradient(circle at 15% 15%, rgba(0, 170, 19, 0.12), transparent 45%),
       radial-gradient(circle at 85% 85%, rgba(17, 142, 234, 0.10), transparent 45%);
-    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 16px;
+    padding: 10px;
     color: #1a2b22;
-    overflow-x: hidden;
+    overflow: hidden;
   }
 
   .card {
     width: 100%;
-    max-width: 400px;
+    max-width: 390px;
+    max-height: 96dvh;
     background: rgba(255, 255, 255, 0.94);
     border: 1px solid rgba(0, 170, 19, 0.14);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border-radius: 28px;
-    padding: 22px 20px 20px;
+    border-radius: 24px;
+    padding: 14px 16px 12px;
     box-shadow: 0 20px 50px rgba(0, 80, 40, 0.10), inset 0 1px 0 rgba(255,255,255,0.8);
     text-align: center;
     position: relative;
     z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
   }
 
+  /* 1. MASKOT Dikecilin */
   .hero {
     width: 100%;
-    max-width: 190px;
-    margin: 0 auto 8px;
+    max-width: 115px;
+    margin: 0 auto 4px;
     position: relative;
   }
   .hero::before {
@@ -48,7 +54,7 @@
     inset: 8%;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(0,170,19,.25), transparent 70%);
-    filter: blur(18px);
+    filter: blur(14px);
     z-index: 0;
   }
   .hero img {
@@ -57,28 +63,28 @@
     display: block;
     position: relative;
     z-index: 1;
-    border-radius: 18px;
-    filter: drop-shadow(0 6px 14px rgba(0,120,40,.15));
+    border-radius: 14px;
+    filter: drop-shadow(0 4px 10px rgba(0,120,40,.15));
   }
 
   .badge {
     display: inline-block;
-    font-size: .68rem;
+    font-size: .6rem;
     font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
     color: #047857;
     background: rgba(0, 170, 19, 0.10);
     border: 1px solid rgba(0, 170, 19, 0.25);
-    padding: 5px 14px;
+    padding: 3px 12px;
     border-radius: 999px;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
   }
   .title {
-    font-size: 1.3rem;
+    font-size: 1.15rem;
     font-weight: 800;
     color: #0d2818;
-    margin-bottom: 3px;
+    margin-bottom: 1px;
   }
   .title span {
     background: linear-gradient(90deg, #00aa13, #118eea);
@@ -87,52 +93,53 @@
     color: transparent;
   }
   .subtitle {
-    font-size: .85rem;
+    font-size: .78rem;
     font-weight: 600;
     color: #047857;
-    margin-bottom: 16px;
+    margin-bottom: 2px;
   }
 
+  /* 2. Nama Merchant di atas QR */
+  .merchant {
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    color: #4b6358;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  /* 3. QRIS Full & Proporsional */
   .qr-wrapper {
     background: linear-gradient(135deg, #00aa13, #118eea);
-    padding: 2.5px;
-    border-radius: 22px;
-    box-shadow: 0 8px 24px rgba(0, 150, 60, 0.18);
-    max-width: 235px;
-    margin: 0 auto 12px;
+    padding: 2px;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0, 150, 60, 0.18);
+    width: 100%;
+    max-width: 215px;
+    margin: 0 auto 4px;
+    flex-shrink: 0;
   }
   .qr-box {
     background: #fff;
-    border-radius: 20px;
-    padding: 10px;
+    border-radius: 16px;
+    padding: 5px;
   }
   .qr-box img {
     width: 100%;
+    height: auto;
     display: block;
-    border-radius: 12px;
-  }
-
-  .nm {
-    font-size: .7rem;
-    color: #4b6358;
-    background: #f0f7f3;
-    border: 1px solid #dcebe2;
-    padding: 5px 14px;
-    border-radius: 20px;
-    display: inline-block;
-    margin-bottom: 15px;
-    word-break: break-all;
-    letter-spacing: .03em;
+    border-radius: 10px;
   }
 
   .divider {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     color: #5b7065;
     font-weight: 600;
-    font-size: .72rem;
-    margin: 4px 0 12px;
+    font-size: .65rem;
+    margin: 4px 0 6px;
   }
   .divider::before, .divider::after {
     content: "";
@@ -141,34 +148,35 @@
     background: linear-gradient(90deg, transparent, #d5e4dc, transparent);
   }
 
+  /* 4. Grid Logo Bank/E-Wallet Kompak */
   .apps {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 4px;
+    gap: 6px;
+    margin-bottom: 2px;
   }
   .app-logo {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    padding: 9px 4px;
-    border-radius: 14px;
+    gap: 3px;
+    padding: 6px 2px;
+    border-radius: 12px;
     background: #ffffff;
     border: 1px solid #e3eee8;
-    box-shadow: 0 3px 10px rgba(0,0,0,.04);
+    box-shadow: 0 2px 6px rgba(0,0,0,.04);
     cursor: default;
     user-select: none;
   }
   .app-logo img {
-    width: 34px;
-    height: 34px;
+    width: 26px;
+    height: 26px;
     object-fit: contain;
-    border-radius: 8px;
+    border-radius: 6px;
   }
   .app-logo span.name {
-    font-size: .58rem;
+    font-size: .52rem;
     font-weight: 700;
     color: #33473c;
     line-height: 1.1;
@@ -176,10 +184,10 @@
   }
 
   .note {
-    font-size: .7rem;
+    font-size: .62rem;
     color: #6b8377;
-    margin-top: 12px;
-    line-height: 1.6;
+    margin-top: 6px;
+    line-height: 1.4;
   }
   .note b { color: #047857; }
 </style>
@@ -195,49 +203,26 @@
     <div class="title">Terima Kasih, <span>Bang!</span></div>
     <div class="subtitle">Traktir Driver</div>
 
+    <!-- Nama Merchant di atas QR -->
+    <div class="merchant">QB PAYMENT</div>
+
     <div class="qr-wrapper">
       <div class="qr-box">
         <img src="qris.jpg" alt="QRIS">
       </div>
     </div>
 
-    <div class="nm">NMID: ID1026553302302</div>
-
     <div class="divider">Dapat digunakan di :</div>
 
     <div class="apps">
-      <div class="app-logo">
-        <img src="Mybca.png" alt="myBCA">
-        <span class="name">myBCA</span>
-      </div>
-      <div class="app-logo">
-        <img src="brimo.png" alt="BRImo">
-        <span class="name">BRImo</span>
-      </div>
-      <div class="app-logo">
-        <img src="livin-mandiri.png" alt="Livin">
-        <span class="name">Livin'</span>
-      </div>
-      <div class="app-logo">
-        <img src="wonder-bni.png" alt="BNI">
-        <span class="name">BNI</span>
-      </div>
-      <div class="app-logo">
-        <img src="dana.png" alt="DANA">
-        <span class="name">DANA</span>
-      </div>
-      <div class="app-logo">
-        <img src="gopay.png" alt="GoPay">
-        <span class="name">GoPay</span>
-      </div>
-      <div class="app-logo">
-        <img src="ovo.png" alt="OVO">
-        <span class="name">OVO</span>
-      </div>
-      <div class="app-logo">
-        <img src="shoppe.png" alt="ShopeePay">
-        <span class="name">ShopeePay</span>
-      </div>
+      <div class="app-logo"><img src="Mybca.png" alt="myBCA"><span class="name">myBCA</span></div>
+      <div class="app-logo"><img src="brimo.png" alt="BRImo"><span class="name">BRImo</span></div>
+      <div class="app-logo"><img src="livin-mandiri.png" alt="Livin"><span class="name">Livin'</span></div>
+      <div class="app-logo"><img src="wonder-bni.png" alt="BNI"><span class="name">BNI</span></div>
+      <div class="app-logo"><img src="dana.png" alt="DANA"><span class="name">DANA</span></div>
+      <div class="app-logo"><img src="gopay.png" alt="GoPay"><span class="name">GoPay</span></div>
+      <div class="app-logo"><img src="ovo.png" alt="OVO"><span class="name">OVO</span></div>
+      <div class="app-logo"><img src="shoppe.png" alt="ShopeePay"><span class="name">ShopeePay</span></div>
     </div>
 
     <div class="note">
