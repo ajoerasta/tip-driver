@@ -8,264 +8,215 @@
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',system-ui,-apple-system,sans-serif; }
 
   body {
-    background: #f2f7f4;
+    background: #0f3d2e;
     background-image:
-      radial-gradient(circle at 15% 15%, rgba(0, 170, 19, 0.12), transparent 45%),
-      radial-gradient(circle at 85% 85%, rgba(17, 142, 234, 0.10), transparent 45%);
+      radial-gradient(circle at 50% 0%, rgba(255,255,255,0.08), transparent 55%);
     min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 12px;
-    color: #1a2b22;
+    padding: 14px;
+    color: #1f2d27;
   }
 
   .card {
     width: 100%;
     max-width: 420px;
-    background: rgba(255, 255, 255, 0.94);
-    border: 1px solid rgba(0, 170, 19, 0.14);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-radius: 26px;
-    padding: clamp(14px, 2.5dvh, 24px) 16px clamp(12px, 2dvh, 20px);
-    box-shadow: 0 20px 50px rgba(0, 80, 40, 0.10), inset 0 1px 0 rgba(255,255,255,0.8);
-    text-align: center;
-    position: relative;
-    z-index: 1;
+    background: #fbf9f4;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 22px 60px rgba(0,0,0,.35);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: clamp(6px, 1.2dvh, 12px);
+    border: 1px solid rgba(255,255,255,.4);
+  }
+
+  /* HEADER KREM */
+  .header {
+    background: #f1eadb;
+    padding: clamp(14px, 2.4dvh, 22px) 18px clamp(12px, 2dvh, 18px);
+    text-align: center;
+    border-bottom: 2.5px solid #d4a63a;
   }
 
   .hero {
-    width: clamp(95px, 15dvh, 150px);
-    margin: 0 auto;
-    position: relative;
-  }
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 8%;
+    width: clamp(78px, 12dvh, 105px);
+    height: clamp(78px, 12dvh, 105px);
+    margin: 0 auto 8px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(0,170,19,.25), transparent 70%);
-    filter: blur(14px);
-    z-index: 0;
+    background: #fff;
+    padding: 4px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
   }
   .hero img {
     width: 100%;
-    height: auto;
-    display: block;
-    position: relative;
-    z-index: 1;
-    border-radius: 14px;
-    filter: drop-shadow(0 4px 10px rgba(0,120,40,.15));
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
   }
 
-  .badge {
-    display: inline-block;
-    font-size: clamp(.58rem, 1dvh, .68rem);
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: #047857;
-    background: rgba(0, 170, 19, 0.10);
-    border: 1px solid rgba(0, 170, 19, 0.25);
-    padding: 3px 12px;
-    border-radius: 999px;
-    margin: 0 auto;
-  }
-
-  .title {
-    font-size: clamp(1.05rem, 2.1dvh, 1.35rem);
-    font-weight: 800;
-    color: #0d2818;
-    margin-bottom: 1px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    flex-wrap: wrap;
-  }
-  .title .grad {
-    background: linear-gradient(90deg, #00aa13, #118eea);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .emoji {
-    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    -webkit-text-fill-color: initial;
-    color: initial;
-    display: inline-block;
-    line-height: 1;
-    font-size: .95em;
-  }
-
-  .subtitle {
-    font-size: clamp(.72rem, 1.3dvh, .85rem);
+  .header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.15rem, 2.3dvh, 1.45rem);
     font-weight: 600;
-    color: #047857;
-    margin-bottom: 2px;
+    color: #173d2c;
+    letter-spacing: .01em;
+    margin-bottom: 4px;
+  }
+  .header p {
+    font-size: clamp(.7rem, 1.2dvh, .82rem);
+    color: #5c6b62;
+    font-weight: 500;
+  }
+
+  /* BODY PUTIH KREM */
+  .body {
+    padding: clamp(14px, 2.4dvh, 20px) 18px clamp(14px, 2.2dvh, 18px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .merchant {
-    font-size: clamp(.62rem, 1.1dvh, .75rem);
+    font-size: clamp(.8rem, 1.4dvh, .95rem);
     font-weight: 800;
-    letter-spacing: .06em;
-    color: #4b6358;
+    letter-spacing: .04em;
+    color: #1c2b24;
     text-transform: uppercase;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
+  }
+  .merchant-sub {
+    font-size: clamp(.65rem, 1.1dvh, .75rem);
+    color: #7a8880;
+    margin-bottom: 12px;
   }
 
   .qr-wrapper {
-    background: linear-gradient(135deg, #00aa13, #118eea);
-    padding: 2px;
-    border-radius: 20px;
-    box-shadow: 0 6px 20px rgba(0, 150, 60, 0.18);
-    width: clamp(190px, 31dvh, 270px);
-    margin: 0 auto;
-    flex-shrink: 0;
-  }
-  .qr-box {
     background: #fff;
-    border-radius: 18px;
-    padding: 6px;
+    padding: 8px;
+    border-radius: 16px;
+    border: 1px solid #e0d8c8;
+    box-shadow: 0 6px 20px rgba(0,0,0,.06);
+    width: clamp(200px, 33dvh, 265px);
+    margin: 0 auto 14px;
   }
-  .qr-box img {
+  .qr-wrapper img {
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 12px;
+    border-radius: 10px;
   }
 
+  /* TOMBOL HIJAU TUA */
   .download-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin: 4px auto 0;
-    padding: 7px 18px;
-    border-radius: 999px;
-    font-size: clamp(.62rem, 1.1dvh, .72rem);
-    font-weight: 700;
-    text-decoration: none;
-    color: #047857;
-    background: rgba(0, 170, 19, 0.10);
-    border: 1px solid rgba(0, 170, 19, 0.3);
-    transition: .2s;
-    cursor: pointer;
-  }
-  .download-btn:hover { background: rgba(0, 170, 19, 0.18); }
-  .download-btn:active { transform: scale(.96); }
-
-  .divider {
     display: flex;
     align-items: center;
-    gap: 8px;
-    color: #5b7065;
-    font-weight: 600;
-    font-size: clamp(.6rem, 1.1dvh, .7rem);
-    margin: 2px 0;
+    justify-content: center;
+    width: 100%;
+    max-width: 320px;
+    padding: clamp(10px, 1.6dvh, 13px) 16px;
+    border-radius: 12px;
+    background: #0f3d2e;
+    color: #fff;
+    font-size: clamp(.74rem, 1.25dvh, .85rem);
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: .02em;
+    transition: .2s;
+    box-shadow: 0 5px 14px rgba(15,61,46,.25);
+    border: none;
   }
-  .divider::before, .divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #d5e4dc, transparent);
+  .download-btn:hover { background: #14523e; }
+  .download-btn:active { transform: scale(.97); }
+
+  /* FOOTER LOGO BANK */
+  .footer {
+    border-top: 1px solid #e6dfd2;
+    padding: clamp(10px, 1.8dvh, 14px) 16px clamp(12px, 2dvh, 16px);
+    text-align: center;
+    background: #fbf9f4;
+  }
+  .footer-title {
+    font-size: clamp(.65rem, 1.1dvh, .75rem);
+    color: #6b7a71;
+    font-weight: 600;
+    margin-bottom: 10px;
   }
 
   .apps {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: clamp(5px, 0.9dvh, 9px);
+    gap: clamp(8px, 1.3dvh, 12px) 6px;
   }
   .app-logo {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 3px;
-    padding: clamp(5px, 0.9dvh, 8px) 2px;
-    border-radius: 12px;
-    background: #ffffff;
-    border: 1px solid #e3eee8;
-    box-shadow: 0 2px 6px rgba(0,0,0,.04);
-    cursor: default;
-    user-select: none;
+    gap: 4px;
   }
   .app-logo img {
-    width: clamp(22px, 3.8dvh, 32px);
-    height: clamp(22px, 3.8dvh, 32px);
+    width: clamp(28px, 4.8dvh, 38px);
+    height: clamp(28px, 4.8dvh, 38px);
     object-fit: contain;
-    border-radius: 6px;
   }
   .app-logo span.name {
-    font-size: clamp(.48rem, 0.9dvh, .58rem);
+    font-size: clamp(.5rem, 0.9dvh, .6rem);
     font-weight: 700;
-    color: #33473c;
+    color: #2c3e35;
     line-height: 1.1;
-    text-align: center;
   }
-
-  .note {
-    font-size: clamp(.58rem, 1dvh, .68rem);
-    color: #6b8377;
-    line-height: 1.4;
-    margin-top: 2px;
-  }
-  .note b { color: #047857; }
 </style>
 </head>
 <body>
   <div class="card">
 
-    <div class="hero">
-      <img src="logo.jpg" alt="Maskot Driver Gojek">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="hero">
+        <img src="logo.jpg" alt="Maskot Driver Gojek">
+      </div>
+      <h1>Terima kasih sudah order</h1>
+      <p>Kalau berkenan, boleh traktir driver.</p>
     </div>
 
-    <div class="badge">⚡ Traktir Driver Gojek</div>
+    <!-- BODY -->
+    <div class="body">
+      <div class="merchant">QB PAYMENT</div>
+      <div class="merchant-sub">Nominal bebas, seikhlasnya</div>
 
-    <div class="title">
-      Terima Kasih, <span class="grad">Udah Order</span>
-      <span class="emoji">🙏🙏</span>
-    </div>
-
-    <div class="subtitle">Traktir Driver</div>
-    <div class="merchant">QB PAYMENT</div>
-
-    <div class="qr-wrapper">
-      <div class="qr-box">
+      <div class="qr-wrapper">
         <img src="qris.jpg" alt="QRIS">
+      </div>
+
+      <!-- Simpan QR versi lengkap -->
+      <a class="download-btn" href="qris-lengkap.jpg" download="QRIS-QB-PAYMENT-Lengkap.jpg">
+        Simpan QR ke galeri
+      </a>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-title">Bisa dibayar lewat</div>
+      <div class="apps">
+        <div class="app-logo"><img src="Mybca.png" alt="myBCA"><span class="name">myBCA</span></div>
+        <div class="app-logo"><img src="brimo.png" alt="BRImo"><span class="name">BRImo</span></div>
+        <div class="app-logo"><img src="livin-mandiri.png" alt="Livin'"><span class="name">Livin'</span></div>
+        <div class="app-logo"><img src="wonder-bni.png" alt="BNI"><span class="name">BNI</span></div>
+        <div class="app-logo"><img src="dana.png" alt="DANA"><span class="name">DANA</span></div>
+        <div class="app-logo"><img src="gopay.png" alt="GoPay"><span class="name">GoPay</span></div>
+        <div class="app-logo"><img src="ovo.png" alt="OVO"><span class="name">OVO</span></div>
+        <div class="app-logo"><img src="shoppe.png" alt="ShopeePay"><span class="name">ShopeePay</span></div>
       </div>
     </div>
 
-    <a class="download-btn" href="qris-lengkap.jpg" download="QRIS-QB-PAYMENT-Lengkap.jpg">
-      ⬇️ Download QR
-    </a>
-
-    <div class="divider">Dapat digunakan di :</div>
-
-    <div class="apps">
-      <div class="app-logo"><img src="Mybca.png" alt="myBCA"><span class="name">myBCA</span></div>
-      <div class="app-logo"><img src="brimo.png" alt="BRImo"><span class="name">BRImo</span></div>
-      <div class="app-logo"><img src="livin-mandiri.png" alt="Livin"><span class="name">Livin'</span></div>
-      <div class="app-logo"><img src="wonder-bni.png" alt="BNI"><span class="name">BNI</span></div>
-      <div class="app-logo"><img src="dana.png" alt="DANA"><span class="name">DANA</span></div>
-      <div class="app-logo"><img src="gopay.png" alt="GoPay"><span class="name">GoPay</span></div>
-      <div class="app-logo"><img src="ovo.png" alt="OVO"><span class="name">OVO</span></div>
-      <div class="app-logo"><img src="shoppe.png" alt="ShopeePay"><span class="name">ShopeePay</span></div>
-    </div>
-
-    <div class="note">
-      Nominal bebas, sesuai keikhlasan 🙏<br>
-      Bisa scan langsung atau <b>Download QR</b> buat scan dari galeri.
-    </div>
   </div>
 
+  <!-- GOATCOUNTER -->
   <script data-goatcounter="https://ajoerasta.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>
